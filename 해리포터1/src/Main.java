@@ -31,10 +31,10 @@ public class Main {
 		allWizards.add(bel);
 
 		//무기 생성 
-		지팡이 cane = new 지팡이("지팡이");
-		투명망토 cape = new 투명망토("투명망토");
-		그리핀도르의칼 sword = new 그리핀도르의칼("그리핀도르의칼");
-		물약 medicine = new 물약("물약");
+		지팡이 cane = new 지팡이("마법지팡이");
+		투명망토 cape = new 투명망토("예쁜투명망토");
+		그리핀도르의칼 sword = new 그리핀도르의칼("쌩그리핀도르의칼");
+		물약 medicine = new 물약("치유물약");
 
 		//무기 리스트 생성 
 		List<마법도구> weaponList = new ArrayList<>();
@@ -86,7 +86,7 @@ public class Main {
 
 			//attacker == 헤르미온느, 벨라트릭스 
 			//마법도구  = 물약
-			if (attacker instanceof 헤르미온느 || attacker instanceof 벨라트릭스) {
+			if (attacker instanceof 헤르미온느 || attacker instanceof 벨라트릭스) { // attacker instanceof IHeal -> 이렇게 쓸 수 있음?
 				System.out.println("<< 수행할 행동을 선택하세요 >>");
 				System.out.println("1. 공격하기  2. 치유하기");
 				System.out.print("입력 : ");
@@ -100,7 +100,7 @@ public class Main {
 			if (isHealing) {
 				마법사 healTarget = null;
 
-				System.out.println("<<공격(치유)할 대상을 선택하세요. >>");
+				System.out.println("<<치유할 대상을 선택하세요. >>");
 				for (int i = 0; i < allWizards.size(); i++) {
 					System.out.printf("%d. %s ", (i + 1), allWizards.get(i).getName());
 				}
@@ -111,7 +111,6 @@ public class Main {
 
 				if (goodTeam.contains(healTarget) || evilTeam.contains(healTarget)) {
 					if(attacker instanceof 헤르미온느) {
-						마법도구 물약;
 						((헤르미온느)attacker).치료하기(healTarget, medicine);
 					}
 					else if(attacker instanceof 벨라트릭스) {
@@ -122,6 +121,7 @@ public class Main {
 					System.out.println("치유 대상이 이미 사망하여 치유할 수 없습니다.");
 				}
 
+
 				System.out.println("턴이 끝났습니다.");
 				continue; 
 			}
@@ -130,7 +130,7 @@ public class Main {
 				System.out.print("0. 맨손(무기 없음)");
 
 				for (int i = 0; i < weaponList.size(); i++) {
-					System.out.printf(" %d. %s(공격력: %d) ", (i + 1), weaponList.get(i).getName(), weaponList.get(i).getSkill());
+					System.out.printf(" %d. %s(스킬력: %d) ", (i + 1), weaponList.get(i).getName(), weaponList.get(i).getSkill());
 				}
 				System.out.print("\n입력 : ");
 				int weaponId = input.nextInt();
@@ -168,7 +168,8 @@ public class Main {
 
 			int m = r.nextInt(4);
 			if (m == 0) {
-				target.setWeapon(new 투명망토("투명망토"));
+				// target.setWeapon(new 투명망토("투명망토", 50));
+				target.setWeapon(new 투명망토("예쁜투명망토"));
 			}
 
 			//랜덤으로 럭키.. 공격 7배를 추가해 봤어요 + 마법사에 럭키공격() 생성자
@@ -181,10 +182,6 @@ public class Main {
 			else {
 				if (attacker.getWeapon() == null) attacker.공격하기(target);
 				else attacker.공격하기(target, attacker.getWeapon());
-			}
-
-			if (m == 0) {
-				System.out.println("[이벤트] " + target.getName() + " 이/가 투명망토를 두릅니다!");
 			}
 
 
@@ -205,8 +202,8 @@ public class Main {
 
 
 		Battle myGameWindow = new Battle();
-        myGameWindow.setVisible(true);
-        
+		myGameWindow.setVisible(true);
+
 	}
 
 }

@@ -1,3 +1,4 @@
+// 물약
 package 마법도구;
 public class 물약 extends 마법도구 {
 	
@@ -27,3 +28,4 @@ public class 물약 extends 마법도구 {
 		this.skill = skill;
 	}
 }
+

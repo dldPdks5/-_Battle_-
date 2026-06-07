@@ -1,3 +1,4 @@
+//지팡이
 package 마법도구;
 public class 지팡이 extends 마법도구 {
 	

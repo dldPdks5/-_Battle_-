@@ -33,7 +33,7 @@ public class 마법사 implements IAttack {
 
 		//같은 팀 공격 불가는 하위클래스 오버라이딩으로
 	}
-	
+
 	///공격 7배 효과
 	public void 럭키공격(마법사 target){ //////
 		if(target.getWeapon() instanceof 투명망토) {
@@ -68,7 +68,7 @@ public class 마법사 implements IAttack {
 		}  	
 
 	}
-	
+
 	public void 럭키공격(마법사 target, 마법도구 weapon){ /////
 
 		if(weapon instanceof 물약 || weapon instanceof 투명망토) {

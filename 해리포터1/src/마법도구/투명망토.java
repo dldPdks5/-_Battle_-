@@ -1,3 +1,4 @@
+//투명망토
 package 마법도구;
 public class 투명망토 extends 마법도구 {
 	

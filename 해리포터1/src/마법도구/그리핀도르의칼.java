@@ -1,3 +1,4 @@
+//그리핀도르의 칼
 package 마법도구;
 
 public class 그리핀도르의칼 extends 마법도구 {

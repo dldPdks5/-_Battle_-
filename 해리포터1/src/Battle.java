@@ -72,6 +72,7 @@ public class Battle extends JFrame {
 	private 마법사 attacker = null;
 	private 마법사 target = null;
 	private 마법도구 selectedWeapon = null;
+	
 	private boolean isWeaponSelected = false;
 	private boolean isHealingMode = false;
 
@@ -105,7 +106,7 @@ public class Battle extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		//현재 단계 설명
+		//현재 단계 설명 : statusGuideLabel
 		statusGuideLabel = new JLabel("★ 먼저 행동할 [공격자] 캐릭터 버튼을 클릭하세요!");
 		statusGuideLabel.setBounds(277, 355, 400, 23);
 		statusGuideLabel.setForeground(Color.BLUE);
@@ -391,7 +392,7 @@ public class Battle extends JFrame {
 			} else {
 				if (attacker.getWeapon() == null) attacker.공격하기(target);
 				else {
-			        // ⭐ GUI textArea에 물약/망토 경고 로그를 미리 찍어주기
+			        // textArea에 물약/망토 경고 로그 미리 찍어주기
 			        if (attacker.getWeapon() instanceof 물약) {
 			            textArea.append("🧪 [경고] 물약으로는 공격할 수 없습니다!\n");
 			        } else if (attacker.getWeapon() instanceof 투명망토) {
@@ -522,7 +523,7 @@ public class Battle extends JFrame {
 			return;
 		}
 
-		// 1단계: 공격자 선택
+		// 1단계>> 공격자 선택
 		if (attacker == null) {
 			attacker = wizard;
 			textArea.append("▶ [공격자] 선택 ➔ " + attacker.getName() + "\n");
@@ -541,12 +542,12 @@ public class Battle extends JFrame {
 	        setWeaponButtonsEnabled(false);
 		
 		} 
-		// 2단계: target 선택
+		// 2단계>> target 선택
 		else if (target == null) {
-			// ⭐ 무기 선택 유효성 검사 (아직 무기를 안 골랐다면 진행 차단)
+			// 무기 선택 유효성 검사 (아직 무기를 안 골랐다면 진행 차단)
 
 			if (isHealingMode) {
-				// 치유 모드: 같은 팀만 치유 가능 (해리포터팀끼리, 볼드모트팀끼리)
+				// 치유 모드: 같은 팀만 치유 가능
 				boolean isAttackerGood = goodTeam.contains(attacker);
 				boolean isTargetGood = goodTeam.contains(wizard);
 
@@ -556,7 +557,7 @@ public class Battle extends JFrame {
 					return;
 				}
 			} else {
-				// 공격 모드: 무기 선택 여부 선행 확인
+				// 공격 모드: 무기 선택 여부 확인
 				if (!isWeaponSelected) {
 					textArea.append("❌ 무기를 고르지 않았습니다! 하단 무기 버튼(혹은 무기X)을 선택하세요.\n");
 					JOptionPane.showMessageDialog(this, "무기를 선택하세요!");
@@ -576,7 +577,7 @@ public class Battle extends JFrame {
 			target = wizard;
 			executeAction(isHealingMode);
 		} 
-		// 3단계: 초기화 후 재지정
+		// 3단계>> 초기화 후 재지정
 		else {
 			attacker = wizard;
 			target = null;

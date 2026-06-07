@@ -1,5 +1,5 @@
+//헤르미온느
 package 마법사;
-import java.util.Scanner;
 
 import 마법도구.*;
 
@@ -19,48 +19,44 @@ public class 헤르미온느 extends 마법사 implements IHeal {
 	}
 
 	public void 치료하기() {}
-	
-	public void 치료하기(마법도구 medicine) {}
-	
-	public void 치료하기(마법사 target) {}
-
-
-	// 헤르미온느가 마법사로 선택되었으니까 super로 이름은 받고, 행동은 아래부터보이도록 꼭 헤르미온느 타입으로 받아야 함.
-
-	Scanner input = new Scanner(System.in);
-
-
 
 	public void 치료하기(마법사 target, 마법도구 medicine) {
 		if(target instanceof 볼드모트 || target instanceof 벨라트릭스 ) {
 			System.out.println("다른팀은 치료할 수 없습니다.");
 			return;
 		}
-		
 		if(medicine instanceof 물약) {
 			target.setHp(target.getHp()+ medicine.getSkill());
 			System.out.println(super.getName() + "이 " + medicine.getName() +"으로 " + target.getName() +"을 치료합니다." );
 			((물약)medicine).상처치유();
 		}
-		else {
-			System.out.println("마법도구가 물약이 아니면 치료할 수 없습니다.");
-		}
+		
 	}
-
+	
+//	public void 치료하기(IHeal player, 마법사 target, 마법도구 medicine) {
+//		if(target instanceof 볼드모트 || target instanceof 벨라트릭스 ) {
+//			System.out.println("다른팀은 치료할 수 없습니다.");
+//			return;
+//		}
+//      System.out.println( + "이 ");
+//		player.치료하기(target, medicine);
+//	}
+	
+	
+	@Override
 	public void 공격하기(마법사 target) {
 		if(target instanceof 헤르미온느 || target instanceof 해리포터) {
 			System.out.println("자기자신이나 같은 팀은 공격할 수 없습니다.");
-			return;
 		}
 		else {
 			super.공격하기(target);
 		}
 	}
 	
+	@Override
 	public void 럭키공격(마법사 target) {
 		if(target instanceof 헤르미온느 || target instanceof 해리포터) {
 			System.out.println("자기자신이나 같은 팀은 공격할 수 없습니다.");
-			return;
 		}
 		else {
 			super.럭키공격(target);
@@ -68,11 +64,10 @@ public class 헤르미온느 extends 마법사 implements IHeal {
 	}
 
 
-
+	@Override
 	public void 공격하기(마법사 target, 마법도구 weapon) {
 		if(target instanceof 헤르미온느 || target instanceof 해리포터) {
 			System.out.println("자기자신이나 같은 팀은 공격할 수 없습니다.");
-			return; // 값을 넣으면 reuturn 값 나와서 다시 출력하는 걸로
 		}
 
 		else {
@@ -81,10 +76,10 @@ public class 헤르미온느 extends 마법사 implements IHeal {
 
 	}
 
+	@Override
 	public void 럭키공격(마법사 target, 마법도구 weapon) {
 		if(target instanceof 헤르미온느 || target instanceof 해리포터) {
 			System.out.println("자기자신이나 같은 팀은 공격할 수 없습니다.");
-			return; // 값을 넣으면 reuturn 값 나와서 다시 출력하는 걸로
 		}
 
 		else {
